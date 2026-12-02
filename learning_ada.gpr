@@ -1,14 +1,14 @@
-with "config/hello_config.gpr";
-project Hello is
+with "config/learning_ada_Config.gpr";
+project learning_ada is
 
    for Source_Dirs use ("src/", "config/");
-   for Object_Dir use "obj/" & Hello_Config.Build_Profile;
+   for Object_Dir use "obj/" & learning_ada_Config.Build_Profile;
    for Create_Missing_Dirs use "True";
    for Exec_Dir use "bin";
-   for Main use ("hello.adb");
+   for Main use ("main.adb");
 
    package Compiler is
-      for Default_Switches ("Ada") use Hello_Config.Ada_Compiler_Switches;
+      for Default_Switches ("Ada") use learning_ada_Config.Ada_Compiler_Switches;
    end Compiler;
 
    package Binder is
@@ -19,4 +19,4 @@ project Hello is
       for Artifacts (".") use ("share");
    end Install;
 
-end Hello;
+end learning_ada;
